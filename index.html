@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qip Internet - Provedor de Internet em São Paulo</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6e00ff;
+            --secondary-color: #8e2de2;
+            --accent-color: #ff3a5e;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80') center/cover;
+            opacity: 0.15;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .btn-qip {
+            background: white;
+            color: var(--primary-color);
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-qip:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-outline-qip {
+            border: 2px solid white;
+            color: white;
+            font-weight: 600;
+            padding: 10px 28px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-qip:hover {
+            background: white;
+            color: var(--primary-color);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 50px;
+            font-weight: 700;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            border-radius: 2px;
+        }
+        
+        .contact-info i {
+            color: var(--primary-color);
+            margin-right: 10px;
+            font-size: 1.2rem;
+            width: 25px;
+            text-align: center;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .plan-card {
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .plan-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            opacity: 0;
+            z-index: -1;
+            transition: all 0.3s ease;
+        }
+        
+        .plan-card:hover::before {
+            opacity: 1;
+        }
+        
+        .plan-card:hover {
+            color: white;
+        }
+        
+        .plan-card:hover .feature-icon {
+            background: linear-gradient(135deg, white, #ddd);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .plan-card:hover .btn-outline-primary {
+            border-color: white;
+            color: white;
+        }
+        
+        .plan-card:hover .btn-outline-primary:hover {
+            background: white;
+            color: var(--primary-color);
+        }
+        
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .plan-card:hover .price {
+            color: white;
+        }
+        
+        .highlight-badge {
+            position: absolute;
+            top: 0;
+            right: 20px;
+            background: var(--accent-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 0 0 10px 10px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            z-index: 99;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-bolt me-2"></i>Qip
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Início</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Serviços</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#plans">Planos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">Sobre</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contato</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container hero-content">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">Internet de Alta Performance em São Paulo</h1>
+                    <p class="lead mb-4">Conecte-se à velocidade que você merece com a Qip. Tecnologia de ponta e atendimento personalizado.</p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="#plans" class="btn btn-qip">Conheça nossos planos</a>
+                        <a href="#contact" class="btn btn-outline-qip">Fale conosco</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 d-none d-lg-block">
+                    <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Internet de alta velocidade" class="img-fluid rounded-4 shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 text-center p-4 border-0">
+                        <div class="feature-icon">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <h3>Ultravelocidade</h3>
+                        <p class="text-muted">Fibra óptica com até 1Gbps de velocidade para streaming, jogos e trabalho sem travamentos.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 text-center p-4 border-0">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Proteção Total</h3>
+                        <p class="text-muted">Segurança avançada contra vírus, malware e ataques cibernéticos inclusa em todos os planos.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 text-center p-4 border-0">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3>Suporte Premium</h3>
+                        <p class="text-muted">Atendimento técnico especializado 24/7 para resolver qualquer problema rapidamente.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-5">
+        <div class="container">
+            <h2 class="text-center section-title">Nossos Serviços</h2>
+            <p class="text-center mb-5">Oferecemos soluções completas em conectividade para residências e empresas</p>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="card-img-top" alt="Internet residencial">
+                        <div class="card-body">
+                            <h3 class="card-title">Internet Residencial</h3>
+                            <p class="card-text">Planos personalizados para sua casa com a melhor relação custo-benefício de São Paulo.</p>
+                            <ul class="list-group list-group-flush mb-3">
+                                <li class="list-group-item border-0"><i class="fas fa-check-circle text-success me-2"></i>Wi-Fi em toda a casa</li>
+                                <li class="list-group-item border-0"><i class="fas fa-check-circle text-success me-2"></i>Instalação profissional</li>
+                                <li class="list-group-item border-0"><i class="fas fa-check-circle text-success me-2"></i>Equipamentos modernos</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer bg-transparent border-0">
+                            <a href="#plans" class="btn btn-primary w-100">Ver planos</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="card-img-top" alt="Internet empresarial">
+                        <div class="card-body">
+                            <h3 class="card-title">Internet Corporativa</h3>
+                            <p class="card-text">Soluções completas para empresas com máxima estabilidade e segurança de dados.</p>
+                            <ul class="list-group list-group-flush mb-3">
+                                <li class="list-group-item border-0"><i class="fas fa-check-circle text-success me-2"></i>Link dedicado</li>
+                                <li class="list-group-item border-0"><i class="fas fa-check-circle text-success me-2"></i>IP fixo</li>
+                                <li class="list-group-item border-0"><i class="fas fa-check-circle text-success me-2"></i>99.9% de uptime</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer bg-transparent border-0">
+                            <a href="#contact" class="btn btn-primary w-100">Solicitar proposta</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1632&q=80" class="card-img-top" alt="Wi-Fi público">
+                        <div class="card-body">
+                            <h3 class="card-title">Wi-Fi para Empresas</h3>
+                            <p class="card-text">Soluções completas para estabelecimentos oferecerem internet de qualidade aos clientes.</p>
+                            <ul class="list-group list-group-flush mb-3">
+                                <li class="list-group-item border-0"><i class="fas fa-check-circle text-success me-2"></i>Portal cativo personalizado</li>
+                                <li class="list-group-item border-0"><i class="fas fa-check-circle text-success me-2"></i>Análise de dados</li>
+                                <li class="list-group-item border-0"><i class="fas fa-check-circle text-success me-2"></i>Segurança avançada</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer bg-transparent border-0">
+                            <a href="#contact" class="btn btn-primary w-100">Saiba mais</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plans Section -->
+    <section id="plans" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center section-title">Nossos Planos</h2>
+            <p class="text-center mb-5">Escolha o plano ideal para suas necessidades</p>
+            
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-3 col-md-6">
+                    <div class="plan-card bg-white text-center p-4 h-100 position-relative">
+                        <h3>Qip 100</h3>
+                        <div class="feature-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="price">R$ 99,90</div>
+                        <p class="text-muted">/mês</p>
+                        <ul class="list-unstyled my-4">
+                            <li class="mb-2"><strong>100 Mbps</strong> de velocidade</li>
+                            <li class="mb-2">Wi-Fi 5Ghz</li>
+                            <li class="mb-2">Instalação grátis</li>
+                            <li class="mb-2">Suporte 24h</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-outline-primary w-100">Contratar</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="plan-card bg-white text-center p-4 h-100 position-relative">
+                        <div class="highlight-badge">Mais popular</div>
+                        <h3>Qip 200</h3>
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="price">R$ 129,90</div>
+                        <p class="text-muted">/mês</p>
+                        <ul class="list-unstyled my-4">
+                            <li class="mb-2"><strong>200 Mbps</strong> de velocidade</li>
+                            <li class="mb-2">Wi-Fi dual band</li>
+                            <li class="mb-2">2 IPs fixos</li>
+                            <li class="mb-2">Suporte prioritário</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-outline-primary w-100">Contratar</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="plan-card bg-white text-center p-4 h-100 position-relative">
+                        <h3>Qip 500</h3>
+                        <div class="feature-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <div class="price">R$ 199,90</div>
+                        <p class="text-muted">/mês</p>
+                        <ul class="list-unstyled my-4">
+                            <li class="mb-2"><strong>500 Mbps</strong> de velocidade</li>
+                            <li class="mb-2">Roteador premium</li>
+                            <li class="mb-2">5 IPs fixos</li>
+                            <li class="mb-2">Assistência em casa</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-outline-primary w-100">Contratar</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="plan-card bg-white text-center p-4 h-100 position-relative">
+                        <h3>Qip 1G</h3>
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="price">R$ 299,90</div>
+                        <p class="text-muted">/mês</p>
+                        <ul class="list-unstyled my-4">
+                            <li class="mb-2"><strong>1 Gbps</strong> de velocidade</li>
+                            <li class="mb-2">Roteador gamer</li>
+                            <li class="mb-2">10 IPs fixos</li>
+                            <li class="mb-2">Prioridade total</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-outline-primary w-100">Contratar</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <div class="card border-0 bg-transparent">
+                    <div class="card-body">
+                        <p class="mb-0">Planos empresariais sob consulta. <a href="#contact">Fale com nosso comercial</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Equipe Qip" class="img-fluid rounded-4 shadow">
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="section-title text-start">Sobre a Qip</h2>
+                    <p class="lead">B-Tech Internet e Tecnologia LTDA - Conectando São Paulo desde 2020</p>
+                    <p>A Qip nasceu da paixão por tecnologia e da vontade de oferecer internet de qualidade para o bairro de Pinheiros e região. Somos um provedor local com atendimento personalizado e soluções sob medida para cada cliente.</p>
+                    <p>Nossa equipe é formada por especialistas em redes e telecomunicações comprometidos em oferecer a melhor experiência de conexão para você e sua família.</p>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-calendar-alt fa-2x text-primary me-3"></i>
+                                <div>
+                                    <h5 class="mb-0">Desde 2020</h5>
+                                    <small>Conectando Pinheiros</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-medal fa-2x text-primary me-3"></i>
+                                <div>
+                                    <h5 class="mb-0">+98%</h5>
+                                    <small>Clientes satisfeitos</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div class="card border-primary border-2">
+                        <div class="card-header bg-primary text-white">
+                            <h4 class="mb-0"><i class="fas fa-file-alt me-2"></i>Dados Cadastrais</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p class="mb-2"><strong>Razão Social:</strong> B-Tech Internet e Tecnologia LTDA</p>
+                                    <p class="mb-2"><strong>Nome Fantasia:</strong> Qip</p>
+                                    <p class="mb-2"><strong>CNPJ:</strong> 37.491.188/0001-28</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p class="mb-2"><strong>Data Situação Cadastral:</strong> 22/06/2020</p>
+                                    <p class="mb-2"><strong>Endereço:</strong> Rua Joao Moura, 1108 - Pinheiros, São Paulo - SP</p>
+                                    <p class="mb-2"><strong>CEP:</strong> 05412-002</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center section-title">Fale Conosco</h2>
+            <p class="text-center mb-5">Estamos aqui para tirar suas dúvidas e oferecer a melhor solução em conectividade</p>
+            
+            <div class="row">
+                <div class="col-lg-5 mb-4 mb-lg-0">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <h3 class="card-title mb-4">Informações de Contato</h3>
+                            
+                            <div class="contact-info">
+                                <div class="d-flex mb-3">
+                                    <i class="fas fa-map-marker-alt mt-1"></i>
+                                    <div>
+                                        <h5>Endereço</h5>
+                                        <p class="mb-0">Rua Joao Moura, 1108<br>Pinheiros, São Paulo - SP<br>05412-002</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-flex mb-3">
+                                    <i class="fas fa-phone mt-1"></i>
+                                    <div>
+                                        <h5>Telefone</h5>
+                                        <p class="mb-0">(41) 99686-9828</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-flex mb-3">
+                                    <i class="fas fa-envelope mt-1"></i>
+                                    <div>
+                                        <h5>Email</h5>
+                                        <p class="mb-0">contato@qipinternet.com.br</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-flex mb-3">
+                                    <i class="fas fa-clock mt-1"></i>
+                                    <div>
+                                        <h5>Horário de Atendimento</h5>
+                                        <p class="mb-0">Segunda a Sexta: 8h às 18h<br>Sábado: 8h às 12h</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <h4 class="mt-4 mb-3">Redes Sociais</h4>
+                            <div class="social-icons">
+                                <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                                <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                                <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.098130764644!2d-46.67782092426912!3d-23.56157857879858!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59a00cc9896b%3A0x4d7fa8becba4e40d!2sR.%20Jo%C3%A3o%20Moura%2C%201108%20-%20Pinheiros%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2005412-002!5e0!3m2!1spt-BR!2sbr!4v1685647890000!5m2!1spt-BR!2sbr" width="100%" height="250" style="border:0; border-radius: 8px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-7">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h3 class="card-title mb-4">Envie uma Mensagem</h3>
+                            <form>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="name" class="form-label">Nome Completo *</label>
+                                        <input type="text" class="form-control" id="name" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="email" class="form-label">Email *</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="phone" class="form-label">Telefone *</label>
+                                        <input type="tel" class="form-control" id="phone" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="subject" class="form-label">Assunto *</label>
+                                        <select class="form-select" id="subject" required>
+                                            <option value="" selected disabled>Selecione...</option>
+                                            <option>Dúvida sobre planos</option>
+                                            <option>Problemas técnicos</option>
+                                            <option>Atendimento comercial</option>
+                                            <option>Trabalhe conosco</option>
+                                            <option>Outros</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="message" class="form-label">Mensagem *</label>
+                                    <textarea class="form-control" id="message" rows="5" required></textarea>
+                                </div>
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-primary btn-lg">Enviar Mensagem</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center section-title">O que dizem nossos clientes</h2>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <div class="mb-3 text-warning">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="card-text">"Contratei a Qip há 6 meses e nunca mais tive problemas com internet. A velocidade é constante e o atendimento é excelente!"</p>
+                            <div class="d-flex align-items-center mt-3">
+                                <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Cliente" class="rounded-circle me-3" width="50">
+                                <div>
+                                    <h6 class="mb-0">Ana Claudia</h6>
+                                    <small class="text-muted">Pinheiros, SP</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <div class="mb-3 text-warning">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="card-text">"Atendimento diferenciado e internet que nunca cai. Perfeito para quem trabalha de casa como eu."</p>
+                            <div class="d-flex align-items-center mt-3">
+                                <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Cliente" class="rounded-circle me-3" width="50">
+                                <div>
+                                    <h6 class="mb-0">Carlos Eduardo</h6>
+                                    <small class="text-muted">Pinheiros, SP</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <div class="mb-3 text-warning">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa
